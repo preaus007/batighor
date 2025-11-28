@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: BatiGhor
+
+  datasource:
+    username: postgres
+    password: 18701028
+    url: jdbc:postgresql://localhost:5432/batighordb
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
