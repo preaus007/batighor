@@ -48,11 +48,11 @@ public class AuthorController {
     // GET ALL
     @GetMapping
     public ApiResponse<List<AuthorDto>> getAuthors( ) {
-        List<AuthorDto> author = authorService.getAuthors();
+        List<AuthorDto> authors = authorService.getAuthors();
         return new ApiResponse<>(
                 "Success",
                 HttpStatus.OK.value(),
-                author
+                authors
         );
     }
 }
