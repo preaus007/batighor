@@ -1,4 +1,4 @@
-package com.bookshop.batighor.utils;
+package com.bookshop.batighor.utils.responses;
 
 import lombok.Data;
 

@@ -10,6 +10,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Getter
@@ -33,25 +35,27 @@ public class Book {
     @Size( min = 10, max = 13, message = "ISBN must be 10–13 characters" )
     private String isbn;
 
-    @ManyToOne
-    @JoinColumn( name = "author_id", nullable = false )
-    @NotNull( message = "Author name is required" )
-    private Author author;
-
-    @ManyToOne
-    @JoinColumn(name = "publisher_id", nullable = false)
-    @NotNull(message = "Publisher is required")
-    private Publisher publisher;
-
     @PastOrPresent(message = "Published date cannot be in the future")
     private LocalDate publishedDate;
-
-    @ManyToOne
-    @JoinColumn(name = "category_id", nullable = false)
-    @NotNull(message = "Category is required")
-    private Category category;
 
     @NotNull
     private Boolean available;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "publisher_id", nullable = false)
+    @NotNull(message = "Publisher is required")
+    private Publisher publisher;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    @NotNull(message = "Category is required")
+    private Category category;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+            name = "book_author",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "author_id")
+    )
+    private List<Author> authors = new ArrayList<>();
 }

@@ -3,7 +3,7 @@ package com.bookshop.batighor.controller;
 import com.bookshop.batighor.request.AddPublisherRequest;
 import com.bookshop.batighor.response.PublisherDto;
 import com.bookshop.batighor.service.PublisherService;
-import com.bookshop.batighor.utils.ApiResponse;
+import com.bookshop.batighor.utils.responses.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
