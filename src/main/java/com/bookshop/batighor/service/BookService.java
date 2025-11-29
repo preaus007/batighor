@@ -52,4 +52,17 @@ public class BookService {
         return new BookDto( newBook );
     }
 
+    public BookDto getBook(Long id) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Book not found"));
+
+        return new BookDto( book );
+    }
+
+    public List<BookDto> getBooks() {
+        List<Book> books = bookRepository.findAll();
+        return books.stream()
+                .map(BookDto::new)
+                .toList();
+    }
 }
