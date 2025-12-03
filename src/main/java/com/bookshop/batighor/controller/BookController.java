@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/books")
 public class BookController {
-    private BookService bookService;
+    private final BookService bookService;
     public BookController(BookService bookService) {
         this.bookService = bookService;
     }
