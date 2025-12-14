@@ -12,14 +12,10 @@ import com.bookshop.batighor.request.AddBookRequest;
 import com.bookshop.batighor.response.BookDto;
 import com.bookshop.batighor.utils.exceptions.NotFoundException;
 import com.bookshop.batighor.utils.responses.BasicResponse;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -29,10 +25,7 @@ public class BookService {
     private final CategoryRepository categoryRepository;
     private final PublisherRepository publisherRepository;
 
-    @PersistenceContext
-    private EntityManager entityManager;
-
-    public BookDto create(AddBookRequest request) {
+    public BookDto create( AddBookRequest request ) {
         Publisher publisher = publisherRepository.findById( request.getPublisherId() )
                 .orElseThrow( () -> new NotFoundException( "Publisher not found" ) );
 
@@ -40,14 +33,17 @@ public class BookService {
                 .orElseThrow( () -> new NotFoundException( "Category not found" ) );
 
         List<Author> authors = authorRepository.findAllById( request.getAuthorIds() );
-        if (authors.isEmpty()) throw new IllegalArgumentException( "At least one author must be provided" );
+        if( authors.isEmpty() ) throw new IllegalArgumentException( "At least one author must be provided" );
 
         Book book = new Book();
         book.setTitle( request.getTitle() );
         book.setDescription( request.getDescription() );
         book.setIsbn( request.getIsbn() );
         book.setPublishedDate( request.getPublishedDate() );
-        book.setAvailable( request.getAvailable() );
+        book.setBookImageUrl( request.getBookImageUrl() );
+        book.setPrice( request.getPrice() );
+        book.setQuantity( request.getQuantity() );
+        book.setTotalSold( 0 );
         book.setPublisher( publisher );
         book.setCategory( category );
         book.setAuthors( authors );
@@ -56,57 +52,75 @@ public class BookService {
 
         List<BasicResponse> authorResponses = authors.stream()
                 .map( a -> new BasicResponse( a.getId(), a.getName() ) )
-                .collect( Collectors.toList() );
+                .toList();
 
-        String formattedDate = savedBook.getPublishedDate() != null
-                ? savedBook.getPublishedDate().format( DateTimeFormatter.ofPattern( "d MMM, yyyy" ) )
-                : null;
+        BasicResponse publisherResponse =
+                new BasicResponse( publisher.getId(), publisher.getName() );
+
+        BasicResponse categoryResponse =
+                new BasicResponse( category.getId(), category.getName() );
 
         return new BookDto(
                 savedBook.getId(),
                 savedBook.getTitle(),
                 savedBook.getDescription(),
                 savedBook.getIsbn(),
-                formattedDate,
-                savedBook.getAvailable(),
-                publisher.getName(),
-                category.getName(),
+                savedBook.getPublishedDate(),
+                savedBook.getBookImageUrl(),
+                savedBook.getPrice(),
+                savedBook.getQuantity(),
+                publisherResponse,
+                categoryResponse,
                 authorResponses
         );
     }
 
-    public BookDto getBook(Long id) {
-        Book book = bookRepository.findByIdWithRelations(id)
-                .orElseThrow(() -> new NotFoundException("Book not found with id: " + id));
+    public BookDto getBook( Long id ) {
+        Book book = bookRepository.findByIdWithRelations( id )
+                .orElseThrow( () -> new NotFoundException( "Book not found with id: " + id ) );
 
-        return getBookDto(book);
+        return getBookDto( book );
     }
 
     public List<BookDto> getBooks() {
         List<Book> books = bookRepository.findAllWithRelations();
 
-        return books.stream().map(this::getBookDto).toList();
+        return books.stream()
+                .map( this::getBookDto )
+                .toList();
+    }
+
+    public String deleteBook( Long id ) {
+        Book book = bookRepository.findByIdWithRelations( id )
+                .orElseThrow( () -> new NotFoundException( "Book not found with id: " + id ) );
+
+        book.setIsDeleted( true );
+        return book.getTitle();
     }
 
     private BookDto getBookDto( Book book ) {
-        List<BasicResponse> authors = book.getAuthors().stream()
+        List<BasicResponse> authorResponses = book.getAuthors().stream()
                 .map( a -> new BasicResponse( a.getId(), a.getName() ) )
-                .collect( Collectors.toList() );
+                .toList();
 
-        String publishedDate = book.getPublishedDate() != null
-                ? book.getPublishedDate().format( DateTimeFormatter.ofPattern( "d MMM, yyyy" ) )
-                : null;
+        BasicResponse publisherResponse =
+                new BasicResponse( book.getPublisher().getId(), book.getPublisher().getName() );
+
+        BasicResponse categoryResponse =
+                new BasicResponse( book.getCategory().getId(), book.getCategory().getName() );
 
         return new BookDto(
                 book.getId(),
                 book.getTitle(),
                 book.getDescription(),
                 book.getIsbn(),
-                publishedDate,
-                book.getAvailable(),
-                book.getPublisher().getName(),
-                book.getCategory().getName(),
-                authors
+                book.getPublishedDate(),
+                book.getBookImageUrl(),
+                book.getPrice(),
+                book.getQuantity(),
+                publisherResponse,
+                categoryResponse,
+                authorResponses
         );
     }
 }

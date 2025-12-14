@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping( "/users" )
 public class UserController {
@@ -26,6 +28,17 @@ public class UserController {
                 "User created",
                 HttpStatus.CREATED.value(),
                 userDto
+        );
+    }
+
+    @GetMapping
+    public ApiResponse<List<UserDto>> getUsers() {
+        List<UserDto> response = userService.getAllUser();
+
+        return new ApiResponse<>(
+                "Users",
+                HttpStatus.OK.value(),
+                response
         );
     }
 

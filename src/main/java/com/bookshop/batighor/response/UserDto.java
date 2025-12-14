@@ -1,14 +1,13 @@
 package com.bookshop.batighor.response;
 
+import com.bookshop.batighor.entity.User;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class UserDto {
     private Long id;
     private String firstName;
@@ -17,4 +16,14 @@ public class UserDto {
     private String phoneNumber;
     private String address;
     private String department;
+
+    public UserDto(User user) {
+        this.id = user.getId();
+        this.firstName = user.getFirstName();
+        this.lastName = user.getLastName();
+        this.email = user.getEmail();
+        this.phoneNumber = user.getPhoneNumber();
+        this.address = user.getAddress();
+        this.department = user.getDepartment() != null ? user.getDepartment().getValue() : null;
+    }
 }

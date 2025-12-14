@@ -1,10 +1,8 @@
 package com.bookshop.batighor.entity;
 
+import com.bookshop.batighor.utils.audit.AuditableEntity;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,7 +16,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table( name = "books" )
-public class Book {
+public class Book extends AuditableEntity {
 
     @Id
     @GeneratedValue( strategy = GenerationType.IDENTITY )
@@ -35,11 +33,18 @@ public class Book {
     @Size( min = 10, max = 13, message = "ISBN must be 10–13 characters" )
     private String isbn;
 
-    @PastOrPresent(message = "Published date cannot be in the future")
+    @PastOrPresent( message = "Published date cannot be in the future" )
     private LocalDate publishedDate;
 
-    @NotNull
-    private Boolean available;
+    private String bookImageUrl;
+
+    @PositiveOrZero( message = "Negative price is not acceptable" )
+    private Double price;
+
+    @PositiveOrZero( message = "Negative not acceptable" )
+    private Integer quantity;
+
+    private Integer totalSold;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "publisher_id", nullable = false)
@@ -51,7 +56,7 @@ public class Book {
     @NotNull(message = "Category is required")
     private Category category;
 
-    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "book_author",
             joinColumns = @JoinColumn(name = "book_id"),

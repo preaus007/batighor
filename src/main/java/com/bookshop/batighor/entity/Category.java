@@ -1,6 +1,5 @@
 package com.bookshop.batighor.entity;
 
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -16,10 +15,10 @@ import lombok.Setter;
 public class Category {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue( strategy = GenerationType.IDENTITY )
     private Long id;
 
-    @NotBlank(message = "Category name is required")
+    @NotBlank( message = "Category name is required" )
     @Size(min = 2, max = 100)
     private String name;
 }

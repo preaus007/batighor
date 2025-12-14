@@ -29,9 +29,6 @@ public class Author {
     @Size(max = 1000)
     private String biography;
 
-    @Past(message = "Birthdate must be a past date")
-    private LocalDate dateOfBirth;
-
     @ManyToMany(mappedBy = "authors")
     private List<Book> books = new ArrayList<>();
 }

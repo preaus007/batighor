@@ -10,20 +10,22 @@ import java.util.Optional;
 
 @Repository
 public interface BookRepository extends JpaRepository<Book, Long> {
-    @Query("""
+    @Query( """
         SELECT b FROM Book b
         LEFT JOIN FETCH b.publisher
         LEFT JOIN FETCH b.category
         LEFT JOIN FETCH b.authors
         WHERE b.id = :id
-    """)
-    Optional<Book> findByIdWithRelations(Long id);
+        AND b.isDeleted = false
+    """ )
+    Optional<Book> findByIdWithRelations( Long id );
 
-    @Query("""
+    @Query( """
         SELECT DISTINCT b FROM Book b
         LEFT JOIN FETCH b.publisher
         LEFT JOIN FETCH b.category
         LEFT JOIN FETCH b.authors
-    """)
+        WHERE b.isDeleted = false
+    """ )
     List<Book> findAllWithRelations();
 }

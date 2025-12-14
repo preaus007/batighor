@@ -19,9 +19,8 @@ public class BookController {
     }
 
     @PostMapping
-    public ApiResponse<BookDto> createBook(
-            @Valid @RequestBody AddBookRequest request) {
-        BookDto book = bookService.create(request);
+    public ApiResponse<BookDto> createBook( @Valid @RequestBody AddBookRequest request ) {
+        BookDto book = bookService.create( request );
         return new ApiResponse<>(
                 "A new book stored",
                 HttpStatus.CREATED.value(),
@@ -29,10 +28,9 @@ public class BookController {
         );
     }
 
-    @GetMapping("/{id}")
-    public ApiResponse<BookDto> getBook(
-            @Valid @PathVariable Long id ) {
-        BookDto book = bookService.getBook(id);
+    @GetMapping( "/{id}" )
+    public ApiResponse<BookDto> getBook( @Valid @PathVariable Long id ) {
+        BookDto book = bookService.getBook( id );
 
         return new ApiResponse<>(
                 "Success",
@@ -51,4 +49,15 @@ public class BookController {
                 books
         );
     }
+
+    @DeleteMapping( "/{id}" )
+    public ApiResponse<?> deleteProject( @PathVariable Long id ) {
+        String response = bookService.deleteBook( id );
+
+        return ApiResponse.success(
+                response + " deleted successfully"
+        );
+    }
+
 }
+

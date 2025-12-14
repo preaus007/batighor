@@ -1,10 +1,6 @@
 package com.bookshop.batighor.request;
 
-import com.bookshop.batighor.entity.Author;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -15,28 +11,33 @@ import java.util.List;
 @NoArgsConstructor
 public class AddBookRequest {
     @NotBlank(message = "Title is required")
-    @Size(min = 2, max = 255)
+    @Size(min = 2, max = 255, message = "Title must be 2–255 characters")
     private String title;
 
-    @Size(max = 1000)
+    @Size(max = 1000, message = "Description cannot exceed 1000 characters")
     private String description;
 
     @NotBlank(message = "ISBN is required")
-    @Size(min = 10, max = 13)
+    @Size(min = 10, max = 13, message = "ISBN must be 10–13 characters")
     private String isbn;
 
-    @PastOrPresent
+    @PastOrPresent(message = "Published date cannot be in the future")
     private LocalDate publishedDate;
 
-    @NotNull(message = "Availability status is required")
-    private Boolean available;
+    private String bookImageUrl;
 
-    @NotNull(message = "Author ID is required")
-    private List<Long> authorIds;
+    @PositiveOrZero(message = "Negative price is not acceptable")
+    private Double price;
 
-    @NotNull(message = "Publisher ID is required")
+    @PositiveOrZero(message = "Negative not acceptable")
+    private Integer quantity;
+
+    @NotNull(message = "Publisher is required")
     private Long publisherId;
 
-    @NotNull(message = "Category ID is required")
+    @NotNull(message = "Category is required")
     private Long categoryId;
+
+    @NotEmpty(message = "At least one author is required")
+    private List<Long> authorIds;
 }

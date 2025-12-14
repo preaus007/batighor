@@ -28,7 +28,7 @@ public class PublisherService {
 
     public PublisherDto getPublisher( Long id ) {
         Publisher publisher = publisherRepository.findById( id )
-                .orElseThrow( () -> new NotFoundException("Publisher not found") );
+                .orElseThrow( () -> new NotFoundException( "Publisher not found" ) );
 
         return new PublisherDto( publisher );
     }
@@ -36,6 +36,6 @@ public class PublisherService {
     public List<PublisherDto> getPublishers() {
         List<Publisher> publishers = publisherRepository.findAll();
 
-        return publishers.stream().map(PublisherDto::new).toList();
+        return publishers.stream().map( PublisherDto::new ).toList();
     }
 }

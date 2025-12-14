@@ -21,7 +21,6 @@ public class AuthorService {
 
         author.setName( addAuthorRequest.getName() );
         author.setBiography( addAuthorRequest.getBiography() );
-        author.setDateOfBirth( addAuthorRequest.getDateOfBirth() );
 
         Author newAuthor = authorRepository.save( author );
 

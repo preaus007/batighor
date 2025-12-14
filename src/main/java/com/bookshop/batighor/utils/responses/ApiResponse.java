@@ -17,4 +17,9 @@ public class ApiResponse<T> {
         this(  message, status );
         this.data = data;
     }
+
+    public static ApiResponse<?> success( String message ) {
+        return new ApiResponse<>( message, 200 );
+    }
+
 }
