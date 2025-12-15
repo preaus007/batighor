@@ -18,8 +18,13 @@ public class UserService {
     }
 
     public UserDto createUser( AddUserRequest addUserRequest ) {
-        User user = new User( addUserRequest );
+        User user = new User( );
+        user.setName( addUserRequest.getName() );
+        user.setEmail( addUserRequest.getEmail() );
+        user.setPhoneNumber( addUserRequest.getPhoneNumber() );
+        user.setAddress( addUserRequest.getAddress() );
         user.setPassword( PasswordEncoder.encode( addUserRequest.getPassword() ) );
+        user.setRole( addUserRequest.getRole() );
 
         user = userRepository.save( user );
 
