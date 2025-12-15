@@ -24,7 +24,6 @@ public class UserService {
         user.setPhoneNumber( addUserRequest.getPhoneNumber() );
         user.setAddress( addUserRequest.getAddress() );
         user.setPassword( PasswordEncoder.encode( addUserRequest.getPassword() ) );
-        user.setRole( addUserRequest.getRole() );
 
         user = userRepository.save( user );
 

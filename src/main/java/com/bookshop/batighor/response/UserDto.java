@@ -21,7 +21,7 @@ public class UserDto {
         this.email = user.getEmail();
         this.phoneNumber = user.getPhoneNumber();
         this.address = user.getAddress();
-        this.role = role != null ?
+        this.role = user.getRole() != null ?
                 new EnumResponse( user.getRole().name(), user.getRole().getValue() ) : null;
     }
 }
