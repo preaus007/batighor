@@ -3,6 +3,7 @@ package com.bookshop.batighor.request;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class AddBookRequest {
     private String bookImageUrl;
 
     @PositiveOrZero(message = "Negative price is not acceptable")
-    private Double price;
+    private BigDecimal price;
 
     @PositiveOrZero(message = "Negative not acceptable")
     private Integer quantity;

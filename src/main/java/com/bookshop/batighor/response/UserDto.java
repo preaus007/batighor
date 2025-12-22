@@ -12,7 +12,6 @@ public class UserDto {
     private String name;
     private String email;
     private String phoneNumber;
-    private String address;
     private EnumResponse role;
 
     public UserDto( User user ) {
@@ -20,7 +19,6 @@ public class UserDto {
         this.name = user.getName();
         this.email = user.getEmail();
         this.phoneNumber = user.getPhoneNumber();
-        this.address = user.getAddress();
         this.role = user.getRole() != null ?
                 new EnumResponse( user.getRole().name(), user.getRole().getValue() ) : null;
     }

@@ -1,6 +1,5 @@
 package com.bookshop.batighor.request;
 
-import com.bookshop.batighor.Role;
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -28,9 +27,6 @@ public class AddUserRequest {
     @Size( min = 11, max = 11, message = "Invalid Phone Number" )
     @Column( nullable = false )
     private String phoneNumber;
-
-    @Size( max = 500 )
-    private String address;
 
     @NotBlank( message = "Password cannot be empty" )
     @Size( min = 6, message = "Password must be at least 6 characters" )

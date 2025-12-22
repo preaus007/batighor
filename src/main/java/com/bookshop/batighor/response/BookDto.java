@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -21,14 +22,14 @@ public class BookDto {
     private String isbn;
     private String publishedDate;
     private String bookImageUrl;
-    private Double price;
+    private BigDecimal price;
     private Integer quantity;
     private BasicResponse publisherName;
     private BasicResponse categoryName;
     private List<BasicResponse> authors;
 
     public BookDto(Long id, String title, String description,
-                   String isbn, LocalDate publishedDate, String bookImageUrl, Double price, Integer quantity,
+                   String isbn, LocalDate publishedDate, String bookImageUrl, BigDecimal price, Integer quantity,
                    BasicResponse publisherName, BasicResponse categoryName, List<BasicResponse> authors ) {
         this.id = id;
         this.title = title;

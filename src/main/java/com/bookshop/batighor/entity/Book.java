@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +40,7 @@ public class Book extends AuditableEntity {
     private String bookImageUrl;
 
     @PositiveOrZero( message = "Negative price is not acceptable" )
-    private Double price;
+    private BigDecimal price;
 
     @PositiveOrZero( message = "Negative not acceptable" )
     private Integer quantity;

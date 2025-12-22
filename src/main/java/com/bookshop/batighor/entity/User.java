@@ -1,11 +1,14 @@
 package com.bookshop.batighor.entity;
 
-import com.bookshop.batighor.Role;
+import com.bookshop.batighor.enums.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -39,9 +42,6 @@ public class User {
     @Column( nullable = false )
     private String phoneNumber;
 
-    @Size( max = 500 )
-    private String address;
-
     @NotBlank( message = "Password cannot be empty" )
     @Size( min = 6, message = "Password must be at least 6 characters" )
     private String password;
@@ -52,4 +52,7 @@ public class User {
     @Enumerated( EnumType.STRING )
     @Column( name = "role", nullable = false )
     private Role role = Role.USER;
+
+    @OneToMany
+    private List<Address> addresses = new ArrayList<>();
 }
