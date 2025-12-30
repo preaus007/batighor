@@ -19,7 +19,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ApiResponse<UserDto> createUser(
+    public ApiResponse<UserDto> register(
             @Valid @RequestBody AddUserRequest addUserRequest) {
 
         UserDto userDto = userService.createUser( addUserRequest );

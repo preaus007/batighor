@@ -20,3 +20,8 @@ server:
   port: 8080
   servlet:
     context-path: /api/v1
+
+
+jwt:
+  secretKey: jkhsdfyuatsr67fq384ruhsf783y478hfg7hvg7vh783y4t78
+  expiration: 6000

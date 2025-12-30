@@ -51,7 +51,7 @@ public class User {
 
     @Enumerated( EnumType.STRING )
     @Column( name = "role", nullable = false )
-    private Role role = Role.USER;
+    private Role role = Role.ADMIN;
 
     @OneToMany
     private List<Address> addresses = new ArrayList<>();
