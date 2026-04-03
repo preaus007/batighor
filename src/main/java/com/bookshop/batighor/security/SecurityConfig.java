@@ -26,7 +26,9 @@ public class SecurityConfig {
     private static final String[] PUBLIC_API_ENDPOINTS = {
             "/auth/**",
             "/public/**",
-            "/users/**"
+            "/users/**",
+            "/swagger-ui/**",
+            "/v3/api-docs/**"
     };
 
     @Bean
