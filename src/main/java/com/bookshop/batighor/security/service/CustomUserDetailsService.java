@@ -1,6 +1,6 @@
-package com.bookshop.batighor.config.service;
+package com.bookshop.batighor.security.service;
 
-import com.bookshop.batighor.config.CustomUserDetails;
+import com.bookshop.batighor.security.CustomUserDetails;
 import com.bookshop.batighor.entity.User;
 import com.bookshop.batighor.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

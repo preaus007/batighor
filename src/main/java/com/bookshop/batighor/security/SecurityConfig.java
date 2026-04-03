@@ -1,6 +1,6 @@
-package com.bookshop.batighor.config;
+package com.bookshop.batighor.security;
 
-import com.bookshop.batighor.config.service.CustomUserDetailsService;
+import com.bookshop.batighor.security.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -1,4 +1,4 @@
-package com.bookshop.batighor.config;
+package com.bookshop.batighor.security;
 
 import com.bookshop.batighor.entity.User;
 import lombok.Getter;

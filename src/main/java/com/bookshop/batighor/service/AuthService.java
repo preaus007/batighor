@@ -1,6 +1,6 @@
 package com.bookshop.batighor.service;
 
-import com.bookshop.batighor.config.CustomUserDetails;
+import com.bookshop.batighor.security.CustomUserDetails;
 import com.bookshop.batighor.request.LogInRequest;
 import com.bookshop.batighor.response.LogInResponse;
 import com.bookshop.batighor.utils.jwt.JwtUtil;

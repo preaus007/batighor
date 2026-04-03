@@ -1,6 +1,6 @@
 package com.bookshop.batighor.utils.jwt;
 
-import com.bookshop.batighor.config.CustomUserDetails;
+import com.bookshop.batighor.security.CustomUserDetails;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
